@@ -8,3 +8,8 @@ Please note that by participating, you are expected to uphold the
 ## Guidelines
 
 - Please keep it safe for work.
+
+## Tests
+
+Run `deno test lib/remote_test.ts` to check Git remote parsing. These tests use
+local fixtures and require no GitHub credentials or network permissions.
