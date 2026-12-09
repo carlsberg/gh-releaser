@@ -1,4 +1,5 @@
 import { encodeBase64, Octono } from "./deps.ts";
+import { getRepoFromOrigin } from "./remote.ts";
 
 const octono = new Octono();
 
@@ -513,18 +514,6 @@ async function fetchGitHubTokenHeader() {
 
 export async function getOwnerAndRepo() {
   return getRepoFromOrigin(await getRemoteOriginURL());
-}
-
-function getRepoFromOrigin(origin: string) {
-  const match = origin.match(/[a-z0-9-_]+\/[a-z0-9_-]+.git/g);
-
-  if (!match) {
-    throw new Error("Failed to get repo full name from git remote origin");
-  }
-
-  const [owner, repo] = match[0].replace(".git", "").split("/");
-
-  return { owner, repo };
 }
 
 async function getRemoteOriginURL() {
