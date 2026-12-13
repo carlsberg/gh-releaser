@@ -26,14 +26,15 @@ Closes an existing release.
 - Merges the Pull Request
 - Publishes the GitHub release
 
-### `gh releaser update <new tag>`
+### `gh releaser update <new tag>` (deprecated)
 
-Updates the version for an open release.
+Choose the release tag before running `gh releaser start <tag>`. Once a release
+branch is open, keep its tag and limit changes on that branch to fixes for the
+release. Put new features and breaking changes on the development branch for a
+future release.
 
-- Renames the existing release branch
-- Closes old Pull Request
-- Creates a new GitHub Release (doesn't delete the previous)
-- Creates a new Pull Request with the new branch
+The `update` command remains available for existing workflows during
+deprecation and prints a warning when invoked.
 
 ### `gh releaser pr`
 
