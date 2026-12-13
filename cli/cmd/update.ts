@@ -15,6 +15,10 @@ export interface UpdateCommandArgs {
 export async function updateCommand(args: UpdateCommandArgs) {
   const { owner, repo, tag } = args;
 
+  console.warn(
+    "Warning: gh releaser update is deprecated. Choose the release tag before running gh releaser start.",
+  );
+
   const prs = await findPullRequests({
     owner,
     repo,

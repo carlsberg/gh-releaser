@@ -69,18 +69,19 @@ yargs()
       default: false,
     },
   }, closeCommand)
-  .command(
-    "update <tag>",
-    "Updates the open release's tag",
-    {
+  .command({
+    command: "update <tag>",
+    describe: "Updates the open release's tag",
+    deprecated: true,
+    builder: {
       tag: {
         type: "string",
         required: true,
         describe: "The new tag",
       },
     },
-    updateCommand,
-  )
+    handler: updateCommand,
+  })
   .command(
     "pr",
     "Shows the open release's Pull Request number",
